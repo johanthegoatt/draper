@@ -216,3 +216,23 @@ test("a single curtain needs about half the tape of a pair", function () {
   assert.strictEqual(pair.headingTape.curtains, 2);
   assert.ok(pair.headingTape.totalM > single.headingTape.totalM);
 });
+
+test("weights: a penny weight in each corner and at each seam", function () {
+  // A pair at 2 widths each: 2 corners + 1 seam = 3 per curtain, 6 for the pair.
+  var r = D.plan({
+    track: { width: 2.4, unit: "m" }, drop: { value: 2.1, unit: "m" },
+    heading: "pencil", fullness: 2.2, fabricWidth: 137, pair: true
+  });
+  assert.strictEqual(r.weights.pennyPerCurtain, 3);
+  assert.strictEqual(r.weights.pennyTotal, 6);
+  assert.ok(r.weights.tapeM >= 1, "lead-weight tape runs the hems");
+});
+
+test("weights: a single curtain carries its own set once", function () {
+  var r = D.plan({
+    track: { width: 1.0, unit: "m" }, drop: { value: 1.8, unit: "m" },
+    heading: "eyelet", fabricWidth: 137, pair: false
+  });
+  assert.strictEqual(r.weights.pennyTotal, r.weights.pennyPerCurtain);
+  assert.ok(r.weights.pennyPerCurtain >= 2, "at least the two corners");
+});

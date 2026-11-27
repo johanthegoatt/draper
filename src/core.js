@@ -220,6 +220,19 @@
       };
     }
 
+    // Weights make a curtain hang straight instead of kicking out at the hem.
+    // Sewn-in penny (lead disc) weights go in each bottom corner and at the
+    // base of every vertical seam, so a curtain of w widths has 2 corners plus
+    // (w - 1) seam weights. A fine or sheer fabric uses a lead-weight tape along
+    // the whole hem instead of discs, so the length of that is the flat width.
+    var curtainsN = pair ? 2 : 1;
+    var pennyPerCurtain = 2 + Math.max(0, widthsPer - 1);
+    out.weights = {
+      pennyPerCurtain: pennyPerCurtain,
+      pennyTotal: pennyPerCurtain * curtainsN,
+      tapeM: Math.ceil((widths * fabricCm) / 100)
+    };
+
     var price = parseFloat(opts.price);
     if (isFinite(price) && price > 0) {
       out.cost = round2(totalM * price);
