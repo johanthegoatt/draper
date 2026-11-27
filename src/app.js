@@ -65,6 +65,7 @@
       cell(r.pair ? "Stacks each side" : "Stacks to a side", r.stackbackSideCm + " cm") +
       cell(hwLabel, r.hardware.total) +
       (r.headingTape ? cell(r.headingTape.label === "wave tape" ? "Wave tape" : "Heading tape", r.headingTape.totalM + " m") : "") +
+      cell("Hem weights", r.weights.pennyTotal) +
       (r.cost != null ? cell("Rough cost", r.cost) : "");
 
     var liningBlock = "";
@@ -98,6 +99,7 @@
             : r.hardware.kind === "glider"
               ? r.hardware.total + ' gliders for the wave track, about one every ' + r.hardware.spacingCm + ' cm.'
               : r.hardware.perCurtain + ' hooks a curtain, about one every ' + r.hardware.spacingCm + ' cm of tape.') +
+          ' Add ' + r.weights.pennyTotal + ' penny weights (one in each corner and at every seam) or ' + r.weights.tapeM + ' m of lead-weight tape so the hem hangs straight.' +
           '</p>' +
         '</div>' +
       '</div>' +
